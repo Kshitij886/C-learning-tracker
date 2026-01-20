@@ -5,6 +5,8 @@ import { QuizModal } from '@/components/QuizModal';
 import { curriculum, projects } from '@/data/curriculum';
 import { useProgress } from '@/hooks/useProgress';
 import { Terminal, Code, Cpu } from 'lucide-react';
+import { ToastContainer, toast } from 'react-toastify';
+
 
 export function App() {
   const [currentPhaseId, setCurrentPhaseId] = useState(curriculum[0].id);
@@ -28,13 +30,6 @@ export function App() {
 
   const handleQuizComplete = (score: number) => {
     completePhase(currentPhaseId, score);
-    // Maybe wait a bit before closing?
-    // The modal handles its own completion state, so we can just close it when user clicks "Continue"
-    // But here we receive the callback.
-    // Actually the modal has a "Continue" button that calls onClose in my implementation?
-    // Let's check QuizModal implementation.
-    // Ah, onClose is passed to "Continue Learning" button.
-    // onComplete is called when quiz finishes to update state.
   };
 
   return (
@@ -77,13 +72,16 @@ export function App() {
                     {project.description}
                   </p>
                   <div className="flex gap-2">
-                    <button className="text-xs font-medium px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-md transition-colors text-white">
+                    <button 
+                      onClick={() => toast.info('Project specs feature coming soon!')}
+                    className="text-xs font-medium px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-md transition-colors text-white">
                       View Specs
                     </button>
                     {/* Placeholder for project status */}
+                    <ToastContainer />
                   </div>
                 </div>
-              ))}
+              ))}  
             </div>
           </div>
         )}
